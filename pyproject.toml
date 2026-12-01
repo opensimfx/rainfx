@@ -1,0 +1,11 @@
+# The public repository's test settings (the private repository has its own pyproject.toml).
+[project]
+name = "rainfx-core"
+description = "The physics core of RainFX, a Blender add-on"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.11"
+dynamic = ["version"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

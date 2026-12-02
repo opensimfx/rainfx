@@ -34,6 +34,7 @@ The emitter's origin is the centre of the *bottom* of the volume. Put it on the 
 | Lens Drops | A compositing droplet stage smears the rendered frame like water on the camera glass: round beads plus stretched drip streaks keep falling down the lens via frame-driven drifting maps; what is seen through a drop is refracted and blurred, and the faster drops leave wet trails; constant cost, no animation work | On for camera-attached shots through rain; scale with *Lens Strength* (0.1-3.0); only builds on the RainFX post chain — a scene with its own compositing nodes is left untouched |
 | Export Impact Events | A one-click JSON log (Collision panel) for audio middleware: frame, emitter-local position (multiply by the emitter's matrix_world when follow-mounted), intensity = landing drop diameter in mm and type impact/snow, plus fps, preset and mean terminal velocity in the header | Run after the rain is built and the frame range is final; the export replays the sim (deterministic, matches bakes); split impact/snow entries so flake landings can map to softer sound layers |
 | Fog + Sky / Lightning | Extras created with the preset | Turn off if you light the scene yourself |
+| Match Sky (AtmosFX) | Shown when the AtmosFX sky add-on is installed: a weather change switches the AtmosFX sky to suit it (overcast for rain, snow and storms, broken stratocumulus for drizzle and light rain, sunrise mist for dew); *Add Matching Sky* creates one | AtmosFX then sets the light, so RainFX stops dimming the sky and sun. Your AtmosFX tweaks stay until the weather preset changes; turn it off to keep the sky fixed |
 
 Derived Physics (sub-panel) shows what the preset produced: particle count, mean diameter, terminal speed, relaxation time, streak tilt, streak length and the ratio to physical drop density.
 
@@ -51,7 +52,13 @@ Derived Physics (sub-panel) shows what the preset produced: particle count, mean
 
 ## 4. Viewport vs render
 
-- `Viewport Density` (default 0.3) draws 30 % of the particles in the viewport only. Rendering uses 100 %.
+- *Viewport* (Rain panel, default 0.3) draws 30 % of the drops in the viewport only, on every emitter at once; rendering
+  always uses 100 %. Lower it first when a rain scene gets heavy: it does not re-apply the preset.
+- *Far Rain LOD* (Rain panel, default 20 m): beyond this distance from the camera, rain draws fewer streaks, down
+  to a third, each more opaque, so far rain looks the same in viewport and render with far fewer streaks (63 % fewer
+  in a 40 m box of heavy rain at 5 m; the light the rain adds stays within 0.2 %). Streaks closer than the distance
+  are never touched and the same drops stay chosen frame to frame, so it does not flicker. Rain only; 0 turns it
+  off. Raise it for a long lens, where distant streaks fill the frame.
 - The viewport shows streaks and spheres as real instances; keep Quality low for responsive playback.
 - Changing Count, Volume or Seed mid-timeline changes the initial state: return to the start frame (or re-bake).
 
@@ -81,7 +88,7 @@ only advances when the frames are played in sequence. After changing wetness set
 | Lights | Rain is lit from behind, like real drops: bright in front of a lamp or a bright background, nearly invisible against the sky or with the light behind the camera (the materials have no glow of their own). *Scene Integration > Add Rain Backlight* places a hard spot beyond the rain shining back toward the active camera; pick *Street Lamp*, *Moonlight* or *Neutral* and run it again after moving the camera. Bright backgrounds and practical lights behind the rain work the same way |
 | Fog and glow | Rain presets set their fog from the rain rate, so heavier rain is more veiled; the compositor glow around lights grows with the rate too |
 | Wet surfaces | Wet surfaces darken by their porosity (rough stone and asphalt a lot, metal not at all), keep their colour and textures and turn glossy (a water film), so lamps streak on wet asphalt; puddles turn into near mirrors and hide the normal map |
-| Materials | `RainFX Ice`, `RainFX Snow`, `RainFX Dew` and `RainFX Drop` are Principled materials; `RainFX Water`, `RainFX Splash`, `RainFX Distant` and `RainFX Near` are translucent + gloss streak shaders (alpha from a per-streak jitter). Edit them freely; a RainFX upgrade resets them |
+| Materials | `RainFX Ice`, `RainFX Snow`, `RainFX Dew` and `RainFX Drop` are Principled materials; `RainFX Water`, `RainFX Splash`, `RainFX Distant` and `RainFX Near` are translucent + gloss streak shaders (alpha from a per-streak jitter, a swept-drop cross-section and glints along each streak). Edit them freely; a RainFX upgrade resets them |
 | Lightning | The `RainFX Lightning` light is an area light high above the volume. Change Energy and position to taste |
 | Compositor | *Create Compositor Post* adds a glow chain only if the scene has no compositor nodes |
 
@@ -118,7 +125,7 @@ act on legacy particles. It uses one mean drop size and straight paths at the me
 | Ground under a roof or awning is wet | The roof is not a collider, or the simulation started before the roof was moved (exposure is read at the start frame) | Add the roof as a collider; go back to the start frame |
 | Wetness missing on the render farm | The scene was not baked | *Bake* (it bakes the wetness too), save, send the baked file |
 | No drips | No exposed edge with 0.3 m of air below it, or the preset is not rain | Check the roof edge is a collider; drips need rain presets |
-| Viewport slow | Too many particles or dense colliders | Lower Quality or Viewport Density, use proxy colliders |
+| Viewport slow | Too many particles or dense colliders | Lower *Viewport* in the Rain panel (renders keep every drop), then Quality; use proxy colliders |
 | *Bake* errors | Unsaved file (disk bake) or no active emitter | Save the .blend and select an emitter; *Packed cache* also works on unsaved scenes |
 | Dew looks too sparse or too dense | Density is per m2 and capped at 200,000 total | Edit `Density` / `Max Beads` in the modifier |
 | Lighting looks wrong after switching presets | Sky and sun were scaled | *Restore Sky / Sun* resets to the stored originals |
@@ -194,7 +201,7 @@ materials from `velocity`, or compute wetness from where `kind == 1` splashes oc
 - **Fog.** A cube with a Volume Scatter material (Density from the preset, following the rain rate for rain presets; Anisotropy 0.3). Renders as a volume in both engines. In EEVEE, volumetric resolution and the clip distance must cover the cube.
 - **Lightning.** An area light keyframed with constant interpolation. Increase `Energy` for large scenes; the value is in watts and depends on distance.
 - **Motion blur.** Streaks already include the shutter blur, and renderer motion blur cannot add real trails: simulation zones step whole frames, so shutter samples see identical geometry (verified in Blender 5.2.1 — identical renders with blur on/off in both Cycles and EEVEE; noted in PHYSICS.md section 5).
-- **Not render-tested.** No image was rendered while building v0.1; tune the materials in your scene.
+- **Render checks.** Every release is rendered in Cycles with `tools/render_look.py` (street at night and day, a puddle close-up, snow and a wide view; see the README). EEVEE uses the same materials.
 
 ### 4. Compositor
 

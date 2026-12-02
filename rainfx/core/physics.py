@@ -340,6 +340,7 @@ def drip_fall(t_s: float, vt: float) -> tuple[float, float]:
 # and a shorter shutter makes every streak more opaque, as on film. Clamped so streaks never vanish or turn solid.
 EXPOSURE_REF_SHUTTER_S = 1.0 / 48.0
 EXPOSURE_MIN, EXPOSURE_MAX = 0.3, 2.5
+LOD_MIN_KEEP = 1.0 / 3.0          # far-rain LOD: a kept streak stands in for at most 3 (base alpha 0.22, clamped at 1)
 
 
 def exposure_fraction(d_mm: float, speed_ms: float, shutter_s: float) -> float:

@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.2.0 (2026-12-03)
+
+- **Rain looks like water, not glass sticks.** A streak is now densest along its centre and fades to nothing at its
+  sides, as a round drop smeared along its path does (it used to grow more opaque toward its edges, like a glass
+  rod), its brightness wavers along its length as a falling drop's glint does, streak strengths vary more (many
+  faint, a few strong) and the highlight is softer. Existing scenes update on their next *Apply*.
+
+- **Far Rain LOD** in the Rain panel (default 20 m): beyond that distance from the camera, rain draws fewer
+  streaks (down to a third), each more opaque, so far rain looks the same with far fewer streaks to render.
+  Measured: 63 % fewer streaks in a 40 m box of heavy rain at 5 m, with the light the rain adds to the image within
+  0.2 %; streaks near the camera are untouched and the same drops stay chosen from frame to frame. Rain only: hail
+  and snow are opaque, so thinning them would just be less weather. 0 turns it off.
+- **Viewport slider** in the Rain panel: draw a fraction of the drops in the viewport (default 30 %) on every
+  emitter at once, without re-applying the preset. Renders always use every drop. Lower it first when a rain scene
+  gets heavy.
+- **The sky follows the weather (with AtmosFX).** When the AtmosFX sky add-on is installed, *Match Sky* switches its
+  sky to suit each weather preset (overcast for rain, snow and storms, broken stratocumulus for drizzle and light
+  rain, sunrise mist for dew), and *Add Matching Sky* creates one. AtmosFX then sets the light, so RainFX no longer
+  dims an AtmosFX sky and sun. Works through AtmosFX's own operators; without AtmosFX nothing changes.
+- User guide: the stale "not render-tested" note from 0.1 is replaced by how each release is render-checked.
+
 ## 1.1.0 (2026-11-28)
 
 - **Seamless Loop** (Setup): rain that repeats exactly every *Loop Frames* frames, for loops in games, motion

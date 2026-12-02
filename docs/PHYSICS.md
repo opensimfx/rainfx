@@ -139,8 +139,17 @@ factor (crowns its square root).
   no diffuse: rain blazes in front of a lamp or a bright background, reads against dark walls by day (it passes
   on the bright sky behind and above it) and vanishes against the sky. The 0.4 Principled version had 10 %
   white diffuse, which lit every streak from every side; straight-through refraction (IOR 1.0, rough) made rain
-  all but invisible. Alpha varies per streak (x 0.6-1.4, modelled, for oscillation phase) and rises toward the
-  rim (Fresnel, x 0.75-1.5).
+  all but invisible. Glossy roughness 0.35: a sharp highlight running down every streak made rain read as glass
+  rods.
+- **Streak cross-section and glints** (geometry exact, glint pattern modelled). Across its width a streak is a
+  round drop swept along its path: at offset x from the centre line the drop covers the pixel for a chord
+  sqrt(1 - x^2) of its diameter, which on the streak's cylinder (smooth normals) is the facing ratio |N.V|. The
+  alpha follows |N.V|^1.5, densest along the centre and fading to nothing at the sides (the extra 0.5 keeps the
+  core narrow after antialiasing and denoising). Until 1.1 the alpha rose toward the silhouette (a Fresnel rim,
+  x 0.75-1.5), which is how a glass rod looks, not a drop. Along the streak, 1D noise offset per drop sets 0.3-1.0
+  of the opacity: a falling drop oscillates, so its glint flickers as it is smeared across the exposure and a
+  filmed streak is beaded and uneven. Alpha also varies per streak (x 0.35-1.45, for drop size and oscillation
+  phase): many faint streaks and a few strong ones.
 - **Streak exposure** (cited: Garg and Nayar; normalisation modelled). A drop of diameter D moving at v covers a
   pixel for D / v of the shutter T, so its streak changes the pixel by a share D / (v T) (at most 1). Each streak's
   alpha is multiplied by that share relative to the mean of the frame's drops at T = 1/48 s, the shutter the

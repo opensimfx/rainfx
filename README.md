@@ -22,8 +22,7 @@ collide with your scene geometry through raycasts; the look follows how rain is 
 
 RainFX is a paid add-on for Blender 5.2 LTS:
 
-- **[Gumroad](https://arshth.gumroad.com/l/rainfx)**
-- Superhive (formerly Blender Market): coming soon
+- [Superhive](https://superhivemarket.com/products/rainfx)
 
 Every purchase is the complete add-on, including its full Python source under GPL-3.0-or-later, and its updates.
 Product page: [opensimfx.in](https://www.opensimfx.in/products/rainfx/) · Documentation: [opensimfx.in/docs](https://www.opensimfx.in/docs/rainfx/)

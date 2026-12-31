@@ -3,16 +3,16 @@
 **Physically based weather for Blender** — part of [OpenSimFX](https://www.opensimfx.in),
 alongside BlastFX, FlowFX and AtmosFX.
 
-![Heavy rain on a city street at night](docs/img/street_night_heavy_rain.png)
+![Heavy rain under street lamps](img/street_night_heavy_rain.png)
 
 | | |
 |---|---|
-| ![Heavy rain on an overcast day](docs/img/street_day_heavy_rain.png) | ![A puddle in heavy rain, close to the ground](docs/img/puddle_heavy_rain.png) |
-| ![Light rain at night](docs/img/street_night_light_rain.png) | ![Heavy snow at night, the street snowed over](docs/img/street_night_heavy_snow.png) |
+| ![Light rain from the same camera](img/street_night_light_rain.png) | ![Heavy snow settling on the street](img/street_night_heavy_snow.png) |
+| ![Heavy rain in overcast daylight](img/street_day_heavy_rain.png) | ![Rain and lamp reflections at puddle height](img/puddle_heavy_rain.png) |
 
-![Heavy rain down the street from above](docs/img/wide_heavy_rain.png)
+![Heavy rain seen from above the street](img/wide_heavy_rain.png)
 
-_Cycles renders from the add-on's own render script. No compositing._
+_Development preview rendered in Blender 5.3.1 with Cycles. Compare light rain, heavy rain and snow on the same procedural street. RainFX adds wet surfaces, distant precipitation and lamp glow._
 
 RainFX brings physically based weather to Blender — dew, drizzle through downpour, wind-driven rain,
 thunderstorm, freezing rain, sleet, hail and snow. Drops are simulated with Geometry Nodes simulation zones and

@@ -145,7 +145,7 @@ Everything since 0.1.0; the 0.2.0 public betas (up to `v-0.2.0-beta3`) were cut 
 - `docs/REFERENCES.md` keeps the scientific and Blender sources; working research notes are no longer published.
 - Repository layout shared by the four OpenSimFX add-ons (CONTRIBUTING.md, Repository conventions): new
   `CONTRIBUTING.md` and `docs/DEVELOPMENT.md` (testing, build and release, moved out of `docs/SYSTEM_DESIGN.md`),
-  README renders in `docs/img/` (new renders), project metadata in `pyproject.toml`, add-on icon in the README.
+  README renders in `img/` (new renders), project metadata in `pyproject.toml`, add-on icon in the README.
   The same nine docs as every add-on: measured results, unverified items and the 5.2.1 checklist moved to the new
   `docs/VALIDATION.md`; research sources and the reference-add-on analysis to the new `docs/REFERENCES.md`.
 - Fix: `tools/render_preview.py` placed its camera from the emitter's evaluated geometry, which is empty before

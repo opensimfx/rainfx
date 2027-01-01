@@ -290,3 +290,17 @@ comment naming the release note.
   .blend (no sidecar folders to ship). Playback of baked frames equals the live simulation frame for frame, so
   renders run without per-frame re-simulation.
 - **Cycles + volumes**: the fog cube is a bounded volume; for world-wide haze add a World Volume Scatter yourself.
+
+## Memory and simulation controls in the development preview
+
+**Shot Quality → Auto · System Memory** checks available RAM and other unbaked domains. With
+at least 3 GiB of estimated headroom it selects Balanced. Otherwise it selects Light, including
+when the OS cannot report memory. **Restore Original** returns to the saved scene settings.
+The check runs when you press the button. It never changes quality halfway through a render.
+Estimates cannot guarantee a peak RAM limit.
+
+To drive a BlastFX gas bake, use a rain emitter with rendering enabled. Set the start, rise,
+hold, fall and peak in **Passing storm**, then choose **Apply Shared Weather**. Enable **Simulate Rain
+Front** in BlastFX and rebuild the blast. The bake uses the saved schedule even when running in
+the background. Reapply, rebuild and bake after changing the weather. Snow and dew alone do not
+publish a rain schedule. Existing material attenuation is separate from simulated fuel and heat.
